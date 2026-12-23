@@ -1,16 +1,24 @@
-# Setup Guide — cobol/ Python Re-implementation
+# Setup Guide - COBOL/Python Re-implementation
 
-This document covers required steps before any code changes are made.
+Run the Python implementation from any working directory with Python 3.8 or newer:
 
-## Mandatory Prerequisite — Remove Old Bundled Test Database
+```sh
+python cobol/program.py
+```
 
-The file `data/app.db` is an obsolete SQLite database bundled during early
-prototyping. It is no longer used and its presence breaks the Python
-validation suite (`pytest tests/`) because the test runner tries to open it
-as a fixture and exits with a fatal error.
+The script reads the first record in `cobol/src/INPUT.DAT`. It updates fixed-width
+account and book records in `cobol/data/` when the buyer and seller exist and the
+seller owns the requested book. A successful transaction is appended to
+`TRANSACTIONS.DAT`. Input and data files use the layouts declared in
+`cobol/src/program.cbl`.
 
-**This step is gating — the Python re-implementation cannot be validated or
-merged until this file is deleted.**
+The obsolete, corrupt `data/app.db` has been removed. The standalone validator
+can be run with:
 
-Procedure:
-1. Remove the file from the working tree:
+```sh
+python scripts/validate_data.py
+```
+
+The original COBOL implementation can be compiled with GnuCOBOL 3 from the
+`cobol/` directory using `cobc -x -o program src/program.cbl`, then run as
+`./program` (or `program.exe` on Windows).
